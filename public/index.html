@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F7FAFC">
+<title>双人衣橱 · Couple Wardrobe</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./static/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./static/icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="双人衣橱">
+<link rel="stylesheet" href="./static/style.css?v=2.1">
+</head>
+<body>
+<main class="wrap">
+  <div id="sticky-top" class="sticky-top-bar">
+    <div class="sticky-head-row">
+      <div class="sticky-title-group">
+        <span lang="en" class="sticky-en">Wardrobe</span>
+        <span id="page-title" class="sticky-cn">我们的双人衣橱</span>
+      </div>
+      <div class="top-controls">
+        <select id="theme" aria-label="页面主题">
+          <option value="harbor">珍珠浅色</option>
+          <option value="butterfly">林间蝶</option>
+          <option value="apple">青苹果</option>
+        </select>
+        <button id="lock" class="ghost-btn" type="button">锁上</button>
+      </div>
+    </div>
+    <div id="sticky-nav-wrap" hidden>
+      <nav id="owners" class="owners" aria-label="选择谁的衣橱"></nav>
+      <nav id="groups" class="groups-nav" aria-label="四大主格"></nav>
+    </div>
+  </div>
+
+  <section id="gate" class="gate" hidden>
+    <h2>打开双人衣橱</h2>
+    <p class="muted">输入你在 .env 里设置的访问口令，推门进入。</p>
+    <form id="gate-form" class="stack-form">
+      <label>访问口令<input id="secret" type="password" autocomplete="current-password" required></label>
+      <p class="error" id="gate-error" role="alert"></p>
+      <button class="primary" type="submit">进入衣橱</button>
+    </form>
+  </section>
+
+  <section id="collection" hidden>
+    <div class="filter-drawer-bar">
+      <button id="filter-toggle" class="filter-toggle-btn" type="button" aria-expanded="false" aria-controls="filter-drawer">
+        <span class="filter-toggle-left">筛选 / 分类抽屉</span>
+        <span id="filter-summary" class="filter-summary-pill">全部 · 全部季节</span>
+        <span class="filter-chevron" aria-hidden="true">▾</span>
+      </button>
+      <div id="filter-drawer" class="filter-drawer-panel" hidden>
+        <div class="drawer-section">
+          <span class="drawer-label">细分小类</span>
+          <nav id="tabs" class="sub-pills" aria-label="细分分类"></nav>
+        </div>
+        <div class="drawer-section">
+          <span class="drawer-label">季节筛选</span>
+          <nav id="seasons-filter" class="seasons-bar" aria-label="季节筛选"></nav>
+        </div>
+        <div class="drawer-actions">
+          <button id="filter-reset" type="button">重置全部</button>
+          <button id="filter-done" class="primary" type="button">收起抽屉</button>
+        </div>
+      </div>
+    </div>
+
+    <details class="draw-fold">
+      <summary>随机抽取 / 抽一套</summary>
+      <div class="draw-box">
+        <div id="draw-kinds" class="sub-pills"></div>
+        <div class="draw-btns">
+          <button class="primary" type="button" data-draw="set">抽一套</button>
+          <button id="draw-selected" type="button" data-draw="selected" disabled>先选要抽的格子</button>
+          <button id="draw-other" type="button" data-draw="other">给对方抽一套</button>
+        </div>
+        <p id="draw-hint" class="muted small"></p>
+      </div>
+    </details>
+
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+    <div class="toolbar-row">
+      <p id="count" class="muted small"></p>
+      <div class="toolbar-btns">
+        <button id="batch-open" type="button">批量传图</button>
+        <button id="history-open" type="button">抽取记录</button>
+      </div>
+    </div>
+    <p id="loading" class="muted" hidden>正在打开衣橱…</p>
+    <p id="list-error" class="error" role="alert"></p>
+    <div id="grid" class="grid"></div>
+    <div id="empty" class="empty" hidden>
+      <h3 id="empty-title">这一格还是空的</h3>
+      <p class="muted">把喜欢的那一件放进来吧。</p>
+      <button id="empty-add" class="primary" type="button">放进柜子</button>
+    </div>
+
+    <form id="pick-form" class="pick-bar" hidden>
+      <p id="pick-summary" class="small"></p>
+      <input id="pick-line" placeholder="附一句话（选填，最多40字）" maxlength="40" autocomplete="off">
+      <p id="pick-error" class="error"></p>
+      <div class="pick-actions">
+        <button id="pick-clear" type="button">清空</button>
+        <select id="pool-count"></select>
+        <button id="pool-submit" type="button">从中抽</button>
+        <button id="pick-submit" class="primary" type="submit">挑这几件</button>
+      </div>
+    </form>
+
+    <button id="add" class="floating primary" type="button">+ 放进柜子</button>
+  </section>
+
+  <section id="detail" class="detail" hidden>
+    <div class="toolbar-row">
+      <button id="back-list" type="button">← 返回衣橱</button>
+      <button id="zoom-open" type="button" hidden>查看大图</button>
+    </div>
+    <img id="detail-photo" class="detail-photo" alt="" hidden>
+    <div id="detail-placeholder" class="placeholder big" hidden></div>
+    <p id="detail-meta" class="muted small"></p>
+    <div id="detail-seasons" class="season-tags"></div>
+    <h2 id="detail-name"></h2>
+    <p id="detail-note" class="detail-note"></p>
+    <p id="detail-use" class="muted small"></p>
+    <div class="toolbar-btns">
+      <button id="edit" class="primary" type="button">修改 / 原地换图</button>
+      <button id="archive" class="danger" type="button">移出柜子</button>
+    </div>
+    <div id="remove-box" class="remove-box" hidden>
+      <p class="small">移出后不再参与抽取，历史记录会保留。</p>
+      <div class="toolbar-btns">
+        <button id="remove-confirm" class="danger" type="button">确认移出</button>
+        <button id="remove-cancel" type="button">留在柜子里</button>
+      </div>
+    </div>
+    <div class="notes-block">
+      <h3>卡片背面批注</h3>
+      <div id="notes"></div>
+      <form id="note-form" class="stack-form">
+        <textarea id="note-text" maxlength="500" rows="3" placeholder="写一句悄悄话留在这件衣服背面…" required></textarea>
+        <p id="note-error" class="error"></p>
+        <button class="primary" type="submit">写在背面</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<dialog id="editor-dialog">
+  <div class="dialog-head"><h3 id="editor-title">放进柜子</h3><button type="button" data-close="editor-dialog">关闭</button></div>
+  <form id="editor" class="stack-form">
+    <label id="photo-field">照片 <span class="muted small">（编辑时选新图可直接原地覆盖，保留原ID与全部批注）</span>
+      <input id="image" type="file" accept="image/jpeg,image/png,image/webp,image/gif">
+      <img id="preview" class="preview" alt="" hidden>
+    </label>
+    <label id="clear-image-label" class="inline-check" hidden><input type="checkbox" id="clear-image">移除原照片</label>
+    <label>名字<input id="name" maxlength="60" required autocomplete="off"></label>
+    <label>谁用<select id="owner"></select></label>
+    <label>分类<select id="kind"></select></label>
+    <div><span class="small">季节标签（可多选，不选默认四季）</span><div id="editor-seasons" class="sub-pills"></div></div>
+    <label><span id="note-label">备注</span><textarea id="note" maxlength="500" rows="3"></textarea></label>
+    <p id="editor-error" class="error"></p>
+    <div class="dialog-foot"><button type="button" data-close="editor-dialog">取消</button><button id="save" class="primary" type="submit">保存</button></div>
+  </form>
+</dialog>
+
+<dialog id="batch-dialog">
+  <div class="dialog-head"><h3>多图批量入库</h3><button type="button" data-close="batch-dialog">关闭</button></div>
+  <form id="batch-form" class="stack-form">
+    <label>选择多张照片（一次最多 20 张）<input id="batch-files" type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple required></label>
+    <p id="batch-file-info" class="muted small"></p>
+    <label>谁用<select id="batch-owner"></select></label>
+    <label>分类<select id="batch-kind"></select></label>
+    <div><span class="small">统一季节标签</span><div id="batch-seasons" class="sub-pills"></div></div>
+    <label>统一前缀名（留空自动按分类编号）<input id="batch-prefix" maxlength="40" autocomplete="off"></label>
+    <p id="batch-error" class="error"></p>
+    <div class="dialog-foot"><button type="button" data-close="batch-dialog">取消</button><button id="batch-save" class="primary" type="submit">一键入库</button></div>
+  </form>
+</dialog>
+
+<dialog id="history-dialog">
+  <div class="dialog-head"><h3>抽取记录</h3><button type="button" data-close="history-dialog">关闭</button></div>
+  <div id="history-list" class="history-list"></div>
+</dialog>
+
+<dialog id="zoom-dialog" class="zoom">
+  <div class="dialog-head"><span>查看大图</span><button type="button" data-close="zoom-dialog">关闭</button></div>
+  <img id="zoom-image" alt="">
+</dialog>
+
+<script src="./static/app.js?v=2.1" defer></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+# Secrets & local runtime configs (NEVER commit)
+.env
+config.local.json
+data/
+.secrets/
+*.log
+.DS_Store
+Thumbs.db

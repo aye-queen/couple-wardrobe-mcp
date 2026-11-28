@@ -1,0 +1,35 @@
+{
+  "title": "我们的双人衣橱",
+  "subtitle": "",
+  "roles": [
+    { "id": "human", "name": "我" },
+    { "id": "ai", "name": "TA" }
+  ],
+  "clients": {
+    "web": "human",
+    "mcp": "ai"
+  },
+  "groups": [
+    { "id": "outfit", "name": "衣装", "private": false },
+    { "id": "footwear", "name": "鞋袜", "private": false },
+    { "id": "accessories", "name": "配饰", "private": false },
+    { "id": "secret", "name": "私密暗格", "private": true }
+  ],
+  "categories": [
+    { "id": "set", "name": "套装", "group": "outfit", "owners": ["human", "ai"], "action": "穿", "in_outfit": true, "max_count": 1, "text_only": false },
+    { "id": "dress", "name": "连衣裙", "group": "outfit", "owners": ["human"], "action": "穿", "in_outfit": true, "max_count": 1, "text_only": false },
+    { "id": "top", "name": "上衣", "group": "outfit", "owners": ["human", "ai"], "action": "穿", "in_outfit": true, "max_count": 1, "text_only": false },
+    { "id": "bottom", "name": "下装", "group": "outfit", "owners": ["human", "ai"], "action": "穿", "in_outfit": true, "max_count": 1, "text_only": false },
+    { "id": "outerwear", "name": "外套", "group": "outfit", "owners": ["human", "ai"], "action": "穿", "in_outfit": false, "max_count": 1, "text_only": false },
+    { "id": "shoes", "name": "鞋子", "group": "footwear", "owners": ["human", "ai"], "action": "穿", "in_outfit": false, "max_count": 1, "text_only": false },
+    { "id": "stockings", "name": "袜子", "group": "footwear", "owners": ["human", "ai"], "action": "穿", "in_outfit": ["human"], "max_count": 1, "text_only": false },
+    { "id": "jewelry", "name": "首饰", "group": "accessories", "owners": ["human", "ai"], "action": "戴", "in_outfit": false, "max_count": 1, "text_only": false },
+    { "id": "hair", "name": "发饰", "group": "accessories", "owners": ["human"], "action": "戴", "in_outfit": false, "max_count": 1, "text_only": false },
+    { "id": "hat", "name": "帽子", "group": "accessories", "owners": ["human", "ai"], "action": "戴", "in_outfit": false, "max_count": 1, "text_only": false },
+    { "id": "scarf", "name": "围巾", "group": "accessories", "owners": ["human", "ai"], "action": "戴", "in_outfit": false, "max_count": 1, "text_only": false },
+    { "id": "bag", "name": "包包", "group": "accessories", "owners": ["human", "ai"], "action": "背", "in_outfit": false, "max_count": 1, "text_only": false },
+    { "id": "toy", "name": "玩具", "group": "secret", "owners": ["human", "ai"], "action": "用", "in_outfit": false, "max_count": 3, "text_only": false },
+    { "id": "medicine", "name": "药品", "group": "secret", "owners": ["human", "ai"], "action": "吃", "in_outfit": false, "max_count": 1, "text_only": false },
+    { "id": "order", "name": "指令", "group": "secret", "owners": ["human", "ai"], "action": "做", "in_outfit": false, "max_count": 1, "text_only": true }
+  ]
+}

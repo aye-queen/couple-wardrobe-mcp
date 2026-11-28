@@ -1,0 +1,13 @@
+{
+  "name": "couple-wardrobe-mcp",
+  "version": "2.1.0",
+  "description": "Zero-dependency Node.js shared wardrobe web app (PWA) + Streamable HTTP MCP server with Base64 image viewing for AI companions.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node server.mjs"
+  }
+}
